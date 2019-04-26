@@ -1,0 +1,31 @@
+from user.models import EmailVerify
+import random
+from django.core.mail import send_mail
+from mysite.settings import EMAIL_FROM
+def generate_str(str_length=4):
+    random_str=""
+    chars="0123456789abcdefghigklmnopqrstuvwxyzABCDEFGHIGKLMNOPQRSTUVWXYZ"
+    for i in range(str_length):
+        random_str+=chars[random.randint(0,len(chars))]
+    return random_str
+def send_email(email,type="register"):
+    email_verify=EmailVerify()
+    code=generate_str()
+    email_verify.verifycode=code
+    email_verify.email=email
+    email_verify.send_type=type
+    email_verify.save()
+    email_title=""
+    email_body=""
+    print("888888888888888888")
+    if type=="register":
+        email_title="注册激活链接"
+        email_body="请点击下面链接激活：http://127.0.0.1:8000/activate/{}".format(code)
+        send_status=send_mail(email_title,email_body,EMAIL_FROM,[email])
+        if send_status:
+            pass
+    if type=="forget":
+        pass
+    
+    if type=="updateemail":
+        pass

@@ -26,6 +26,9 @@ SECRET_KEY = 't(jzx@ujz#uw&j9^&0u0*7lnyy130_viv_i&vk87+2e1drem7$'
 DEBUG = True
 
 ALLOWED_HOSTS = []
+AUTHENTICATION_BACKENDS=(
+    "user.views.CustomBackend",
+)
 
 AUTH_USER_MODEL="user.UserProfile"
 # Application definition
@@ -43,6 +46,7 @@ INSTALLED_APPS = [
     'operation',
     'xadmin',
     'crispy_forms',
+    'captcha',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -59,7 +63,7 @@ ROOT_URLCONF = 'mysite.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR,'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -125,3 +129,13 @@ USE_TZ = False #国际时间
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
 
 STATIC_URL = '/static/'
+STATICFILES_DIRS=(
+    os.path.join(BASE_DIR,"static"),
+)
+# 发送邮件配置 
+EMAIL_HOST="smtp.163.com"
+EMAIL_PORT=25
+EMAIL_HOST_USER="15901212835@163.com"
+EMAIL_HOST_PASSWORD="wangyi2835"
+EMAIL_USE_TLS=False
+EMAIL_FROM="15901212835@163.com"
