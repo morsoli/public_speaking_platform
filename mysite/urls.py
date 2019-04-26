@@ -17,11 +17,16 @@ from django.contrib import admin
 from django.urls import path,include
 from django.views.generic import TemplateView
 import xadmin
-from user.views import LoginView,RegisterView
+from user.views import LoginView,RegisterView,ForgetView
+from user.views import ActivateView,ResetPasswordView,ModifyView
 urlpatterns = [
     path('xadmin/', xadmin.site.urls),
     path('',TemplateView.as_view(template_name='index.html'),name="index"),
     path('login/',LoginView.as_view(),name="login"),
     path('register',RegisterView.as_view(),name="register"),
     path('captcha/',include('captcha.urls')),
+    path('active/<str:active_code>/',ActivateView.as_view(),name="activeuser"),
+    path('forget/',ForgetView.as_view(),name="forgetpwd"),
+    path('reset/<str:reset_code>/',ResetPasswordView.as_view(),name="reset_pwd"),
+    path('modify/',ModifyView.as_view(),name="modify_pwd"),
 ]
