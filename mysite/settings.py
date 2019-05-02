@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'xadmin',
     'crispy_forms',
     'captcha',
+    'pure_pagination',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -71,6 +72,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                # 将MEDIA_URL注册到html中
+                'django.template.context_processors.media',
             ],
         },
     },
@@ -139,3 +142,6 @@ EMAIL_HOST_USER="15901212835@163.com"
 EMAIL_HOST_PASSWORD="wangyi2835"
 EMAIL_USE_TLS=False
 EMAIL_FROM="15901212835@163.com"
+
+MEDIA_URL="/media/"
+MEDIA_ROOT=os.path.join(BASE_DIR,'media')
