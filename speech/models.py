@@ -1,5 +1,6 @@
 from django.db import models
 from datetime import datetime
+from school.models import School,Teacher
 # Create your models here.
 
 class Speech(models.Model):
@@ -12,6 +13,8 @@ class Speech(models.Model):
     image = models.ImageField(max_length=100,upload_to="course/%Y/%m",verbose_name="封面图片")
     click = models.IntegerField(default=0,verbose_name="点击人数")
     add_time = models.DateTimeField(default=datetime.now,verbose_name="上传时间")
+    school = models.ForeignKey(School,on_delete=models.CASCADE,verbose_name="所属学校",null=True,blank=True)
+    teacher= models.ForeignKey(Teacher,on_delete=models.CASCADE,verbose_name="所属老师",null=True)
     def __str__(self):
         return self.name
     class Meta:

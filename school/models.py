@@ -9,6 +9,8 @@ class School(models.Model):
     image=models.ImageField(upload_to="school/%Y/%m",max_length=100,verbose_name="封面图")
     city = models.CharField(max_length=80,verbose_name="城市")
     add_time = models.DateTimeField(default=datetime.now,verbose_name="添加时间")
+    student_num = models.IntegerField(default=0,verbose_name="学习人数")
+    speech_num = models.IntegerField(default=0,verbose_name="演讲数")
     def __str__(self):
         return self.name
     class Meta:

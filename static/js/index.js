@@ -80,7 +80,7 @@ $(function() {
 		$('#jsDemandForm > #name').focus();
 		switch (type){
 			case '1':
-				$secTips.html('快速获取课程资讯信息');
+				$secTips.html('快速获取演讲资讯信息');
 				break;
 			case '2':
 				$secTips.html('提交教师信息，快速获取教师资讯');

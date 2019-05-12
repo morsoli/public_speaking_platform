@@ -1,0 +1,17 @@
+{% extends 'school_base.html' %}
+{% block title %}
+学校介绍
+{% endblock %}
+{% block title2 %}
+学校介绍
+{% endblock %}
+{% block right_content %}   
+<div class="right companycenter layout" >
+        <div class="head">
+            <h1>学校介绍</h1>
+            <a class="green fr more" href="org-detail-desc.html">查看更多  >  </a>
+        </div>
+        <div class="cont">&nbsp; &nbsp; <p>{{  query_school.description }}</p>
+        </div>
+</div>
+{% endblock %}

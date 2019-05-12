@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
     operations = [
         migrations.AlterModelOptions(
             name='school',
-            options={'verbose_name': '学校机构', 'verbose_name_plural': '学校机构'},
+            options={'verbose_name': '学校学校', 'verbose_name_plural': '学校学校'},
         ),
         migrations.AlterModelOptions(
             name='teacher',
