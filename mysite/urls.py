@@ -23,12 +23,9 @@ from .settings import MEDIA_ROOT
 from user.views import LoginView,RegisterView,ForgetView
 from user.views import ActivateView,ResetPasswordView,ModifyView
 
-from school.views import SchoolListView,TearchListView
-
-from speech.views import SpeechListView
-
 urlpatterns = [
     path('school/', include('school.urls')),
+    path('speech/',include('speech.urls')),
     path('xadmin/', xadmin.site.urls),
     path('',TemplateView.as_view(template_name='index.html'),name="index"),
     path('login/',LoginView.as_view(),name="login"),
@@ -38,8 +35,5 @@ urlpatterns = [
     path('forget/',ForgetView.as_view(),name="forgetpwd"),
     path('reset/<str:reset_code>/',ResetPasswordView.as_view(),name="reset_pwd"),
     path('modify/',ModifyView.as_view(),name="modify_pwd"),
-    path('school_list/',SchoolListView.as_view(),name="school_list"),
-    path('teacher_list/',TearchListView.as_view(),name="teacher_list"),
-    path('speech_list/',SpeechListView.as_view(),name="speech_list"),
     re_path('media/(?P<path>.*)',serve,{"document_root":MEDIA_ROOT})
 ]
