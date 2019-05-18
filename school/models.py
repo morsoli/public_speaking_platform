@@ -13,6 +13,11 @@ class School(models.Model):
     speech_num = models.IntegerField(default=0,verbose_name="演讲数")
     def __str__(self):
         return self.name
+    
+    def get_teacher_num(self):
+        # 反查询老师数量
+        return self.teacher_set.all().count()
+
     class Meta:
         verbose_name="学校机构"
         verbose_name_plural=verbose_name

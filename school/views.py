@@ -40,14 +40,19 @@ class SchoolListView(View):
             "school_num":school_num,
             'city_name':city_name,
             'hot_schools':hot_schools,
-            'sort':sort
+            'sort':sort,
+            'choice':'school'
         }
         return render(request,'org-list.html',context=context)
 
 
 class TearchListView(View):
     def get(self,request):
-        return render(request,'teachers-list.html',context={})
+        choice ='teacher'
+        context={
+            'choice':choice
+        }
+        return render(request,'teachers-list.html',context=context)
 
 
 class SchoolHomeView(View):

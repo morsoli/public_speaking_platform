@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% block title %}
+课程详情
+{% endblock %}
+{% block custom_css %}
+<link rel="stylesheet" type="text/css" href="/static/css/muke/course/learn-less.css" />
+<link rel="stylesheet" type="text/css" href="/static/css/muke/course/course-comment.css" />
+<link rel="stylesheet" type="text/css" href="/static/css/muke/base.css">
+<link rel="stylesheet" type="text/css" href="/static/css/muke/common-less.css">
+<link rel="stylesheet" type="text/css" href="/static/css/muke/course/common-less.css">
+<link rel="stylesheet" type="text/css" href="/static/css/mooc.css" />
+{% endblock %}
+{% block custom_bread %}
+<section>
+	<div class="wp">
+		<div class="crumbs">
+			<ul>
+				<li><a href="{% url 'index' %}">首页</a>></li>
+				<li><a href="{% url 'speech:speech_list' %}">公开课程</a>></li>
+				<li>课程详情</li>
+			</ul>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block content %}
+<section>
+	<div class="wp">
+		<div class="groupPurchase_detail detail">
+			<div class="toppro">
+				<div class="left">
+					<div class="picbox">
+						<div class="tb-booth tb-pic">
+							<img width="440" height="445" src="{{ MEDIA_URL }}{{ query_speech.image }}"
+								class="jqzoom" />
+						</div>
+
+					</div>
+					<div class="des">
+						<h1 title="{{ query_speech.name }}">{{ query_speech.name }}</h1>
+						<span class="key">{{ query_speech.description }}</span>
+						<div class="prize">
+							<span class="fr">观看人数：{{ query_speech.view }}</span>
+						</div>
+						<ul class="parameter">
+							<li><span
+									class="pram word3">时&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;长：</span><span>{{ query_speech.time }}
+									分钟</span></li>
+							<li class="piclist"><span class="pram word4">点击人数：{{ query_speech.click }}</span>
+							<li class="piclist"><span class="pram word3">添加时间：{{ query_speech.add_time }}</span>
+							<li class="piclist"><span class="pram word2">所属老师：{{ query_speech.teacher }}</span>
+							</li>
+						</ul>
+						<div class="btns">
+							<div class="btn colectgroupbtn" id="jsLeftBtn">
+								{% if has_fav_course %}
+								已收藏
+								{% else %}
+								收藏
+								{% endif %}
+							</div>
+							<div class="buy btn"><a style="color: white" href="course-video.html">开始学习</a></div>
+						</div>
+					</div>
+					<div class="group-share-box">
+						<div class="bdsharebuttonbox" data-text="django开始了" data-desc="我在#慕课网#发现了" data-comment=""
+							data-url="/group/groupdetail/15/">
+							<span class="fl">分享到：</span>
+							<a href="#" class="bds_more" data-cmd="more"></a>
+							<a title="分享到QQ空间" href="#" class="bds_qzone" data-cmd="qzone"></a>
+							<a title="分享到新浪微博" href="#" class="bds_tsina" data-cmd="tsina"></a>
+							<a title="分享到腾讯微博" href="#" class="bds_tqq" data-cmd="tqq"></a>
+							<a title="分享到人人网" href="#" class="bds_renren" data-cmd="renren"></a>
+							<a title="分享到微信" href="#" class="bds_weixin" data-cmd="weixin"></a>
+						</div>
+					</div>
+				</div>
+				<div class="right">
+					<div class="head">
+						<h1>所属学校</h1>
+					</div>
+					<div class="pic">
+						<a href="/company/14/">
+							<img width="150" height="80" src="{{MEDIA_URL}}{{ query_speech.school.image }}" />
+						</a>
+					</div>
+					<a href="/company/14/">
+						<h2 class="center" title="{{query_speech.school}}">{{query_speech.school}}</h2>
+					</a>
+					<div class="btn  notlogin
+					     " data-favid="14" id="jsRightBtn">
+						{% if has_fav_org %}
+						已收藏
+						{% else %}
+						收藏
+						{% endif %}
+					</div>
+					<div class="clear">
+						<ul>
+							<li>演讲数 ：{{ query_speech.school.speech_num }}</li>
+							<li>老师数 ：{{ query_speech.school.get_teacher_num }}</li>
+							<li>所在地区 ：{{query_speech.school.city}}</li>
+							<li>收藏人数 ：{{ query_speech.school.collection }}</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section>
+	<div class="course-info-main clearfix w has-progress">
+		<div class="info-bar clearfix">
+			<div class="content-wrap clearfix">
+				<div class="content">
+					<div class="mod-tab-menu">
+						<ul class="course-menu clearfix">
+							<li><a id="commentOn" class="active" href="course-comment.html"><span>评论</span></a></li>
+						</ul>
+					</div>
+
+					<!--发布评论-->
+					<div id="js-pub-container" class="issques clearfix js-form">
+						<div class="wgt-ipt-wrap pub-editor-wrap " id="js-pl-input-fake">
+							<textarea id="js-pl-textarea" class="" placeholder="扯淡、吐槽、表扬、鼓励……想说啥就说啥！"></textarea>
+						</div>
+						<input type="button" id="js-pl-submit" class="pub-btn" data-cid="452" value="发表评论">
+						<p class="global-errortip js-global-error"></p>
+					</div>
+					<div id="course_note">
+						<ul class="mod-post" id="comment-list">
+
+							<li class="post-row">
+								<div class="media">
+									<span target="_blank"><img src='../media/image/2016/12/default_big_14.png'
+											width='40' height='40' /></span>
+								</div>
+								<div class="bd">
+									<div class="tit">
+										<span target="_blank">bobby</span>
+									</div>
+									<p class="cnt">good </p>
+									<div class="footer clearfix">
+										<span title="创建时间" class="l timeago">时间：2016年11月5日 23:18</span>
+									</div>
+								</div>
+							</li>
+
+							<li class="post-row">
+								<div class="media">
+									<span target="_blank"><img src='../media/image/2016/12/default_big_14.png'
+											width='40' height='40' /></span>
+								</div>
+								<div class="bd">
+									<div class="tit">
+										<span target="_blank">bobby</span>
+									</div>
+									<p class="cnt">讲的很不错</p>
+									<div class="footer clearfix">
+										<span title="创建时间" class="l timeago">时间：2016年11月5日 23:13</span>
+									</div>
+								</div>
+							</li>
+
+							<li class="post-row">
+								<div class="media">
+									<span target="_blank"><img src='../media/image/2016/12/default_big_14.png'
+											width='40' height='40' /></span>
+								</div>
+								<div class="bd">
+									<div class="tit">
+										<span target="_blank">bobby</span>
+									</div>
+									<p class="cnt">给问问</p>
+									<div class="footer clearfix">
+										<span title="创建时间" class="l timeago">时间：2016年11月5日 23:09</span>
+									</div>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+				</div>
+				<div class="aside r">
+					<div class="bd">
+
+						<div class="box mb40">
+							<h4>资料下载</h4>
+							<ul class="downlist">
+								<li>
+									<span><i class="aui-iconfont aui-icon-file"></i>&nbsp;&nbsp;前端页面</span>
+									<a href="../media/course/resource/2016/11/media.zip" class="downcode"
+										target="_blank" download="" data-id="274" title="">下载</a>
+								</li>
+							</ul>
+					<div class="cp-header clearfix">
+								<h2 class="cp-tit l">该同学还学过</h2>
+							</div>
+								<ul class="other-list">
+							   
+							<li>
+								<a href="/view/110?src=sug" target="_blank">
+									<img src="http://img.mukewang.com/5703604a0001694406000338-240-135.jpg"
+										alt="Java入门第三季">
+									<span class="name autowrap">Java入门第三季</span>
+								</a>
+							</li>
+							<li>
+								<a href="/view/124?src=sug" target="_blank">
+									<img src="http://img.mukewang.com/570360620001390f06000338-240-135.jpg"
+										alt="Java入门第二季">
+									<span class="name autowrap">推荐区</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block custom_js %}
+<script type="text/javascript">
+	function add_fav(current_elem, collect_id, collect_type) {
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: "{% url 'school:add_fav' %}",
+			data: { 'collect_id': collect_id, 'collect_type': collect_type },
+			async: true,
+			beforeSend: function (xhr, settings) {
+				xhr.setRequestHeader("X-CSRFToken", "{{ csrf_token }}");
+			},
+			success: function (data) {
+				if (data.status == 'fail') {
+					if (data.msg == '用户未登录') {
+						window.location.href = "/login/";
+					} else {
+						alert(data.msg);
+					}
+
+				} else if (data.status == 'success') {
+					current_elem.text(data.msg);
+				}
+			},
+		});
+	}
+	$('#jsLeftBtn').on('click', function () {
+		add_fav($(this), {{ query_speech.id }}, 1);
+});
+
+	$("#jsRightBtn").on('click', function () {
+		add_fav($(this), {{ query_speech.school.id }}, 2);
+});
+</script>
+{% endblock %}
