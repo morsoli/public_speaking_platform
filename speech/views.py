@@ -83,3 +83,29 @@ class AddCommentView(View):
             return HttpResponse("{'status':'success','msg':'评论成功'}",content_type='application/json')
         else:
             return HttpResponse("{'status':'fail','msg':'评论失败'}",content_type='application/json')
+
+class DisplayView(View):
+    def get(self,request,speech_id):
+        query_speech=Speech.objects.get(id=int(speech_id))
+        query_speech.click+=1
+        query_speech.save()        
+        #是否收藏演讲
+        has_fav_course = False
+        #是否收藏学校
+        has_fav_org = False
+        if request.user.is_authenticated:
+            if Collect.objects.filter(user=request.user, collect_id=query_speech.id, collect_type=1):
+                has_fav_course=True
+            if Collect.objects.filter(user=request.user, collect_id=query_speech.school.id, collect_type=2):
+                has_fav_org = True
+
+        # 评论和资源
+        comments = SpeechComment.objects.filter(speech=query_speech).order_by('-add_time')[:3]
+        sources = Source.objects.filter(speech=query_speech)
+        context={
+            'query_speech':query_speech,
+            'has_fav_org':has_fav_org,
+            'comments':comments,
+            'sources':sources
+        }
+        return render(request,'course-play.html',context=context)
