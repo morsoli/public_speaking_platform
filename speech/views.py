@@ -3,8 +3,10 @@ from django.views.generic import View
 from pure_pagination import PageNotAnInteger,Paginator,EmptyPage
 # Create your views here.
 
-from .models import Speech
-from operation.models import Collect
+from django.http import HttpResponse
+
+from .models import Speech,Source
+from operation.models import Collect,SpeechComment
 
 class SpeechListView(View):
     def get(self,request):
@@ -50,9 +52,34 @@ class SpeechDetailView(View):
                 has_fav_course=True
             if Collect.objects.filter(user=request.user, collect_id=query_speech.school.id, collect_type=2):
                 has_fav_org = True
+
+        # 评论和资源
+        comments = SpeechComment.objects.filter(speech=query_speech).order_by('-add_time')[:3]
+        sources = Source.objects.filter(speech=query_speech)
         context={
             'query_speech':query_speech,
             'has_fav_course':has_fav_course,
             'has_fav_org':has_fav_org,
+            'comments':comments,
+            'sources':sources
         }
         return render(request,'course-detail.html',context=context)
+
+class AddCommentView(View):
+    def post(self,request):
+        if not request.user.is_authenticated:
+            return HttpResponse("{'status':'fail','msg':'用户未登录'}",content_type='application/json')
+        speech_id=request.POST.get('speech_id',0)
+        speech_id=int(speech_id)
+        comment=request.POST.get('comments','')
+        print(speech_id,comment)
+        if speech_id>0 and comment:
+            comment_speech=Speech.objects.get(id=speech_id)
+            add_comment=SpeechComment()
+            add_comment.user=request.user
+            add_comment.content=comment
+            add_comment.speech=comment_speech
+            add_comment.save()
+            return HttpResponse("{'status':'success','msg':'评论成功'}",content_type='application/json')
+        else:
+            return HttpResponse("{'status':'fail','msg':'评论失败'}",content_type='application/json')

@@ -11,7 +11,7 @@ class SpeechComment(models.Model):
     content = models.CharField(max_length=255,verbose_name="评论内容")
     add_time = models.DateTimeField(default=datetime.now,verbose_name="评论时间")
     def __str__(self):
-        return self.user.__str__
+        return self.user.nickname
     class Meta:
         verbose_name="评论功能"
         verbose_name_plural=verbose_name
@@ -21,7 +21,7 @@ class Collect(models.Model):
     collect_type = models.IntegerField(choices=((1,"演讲"),(2,"学校"),(3,"老师")), default=1, verbose_name="收藏类型")
     add_time = models.DateTimeField(default=datetime.now,verbose_name="收藏时间")
     def __str__(self):
-        return self.user.__str__()
+        return self.user.nickname
     class Meta:
         verbose_name="收藏功能"
         verbose_name_plural=verbose_name
@@ -31,7 +31,7 @@ class Message(models.Model):
     recieve_time = models.DateTimeField(default = datetime.now,verbose_name="接收时间")
     is_read = models.BooleanField(default=False,verbose_name="是否已读")
     def __str__(self):
-        return self.user.__str__()
+        return self.user.nickname
     class Meta:
         verbose_name="通知功能"
         verbose_name_plural=verbose_name
@@ -40,7 +40,7 @@ class Watched(models.Model):
     speech = models.ForeignKey(Speech,on_delete=models.CASCADE,verbose_name="演讲")
     watch_time = models.DateTimeField(default = datetime.now,verbose_name="观看时间")
     def __str__(self):
-        return self.user.__str__()
+        return self.speech.nickname
     class Meta:
         verbose_name="看过的演讲"
         verbose_name_plural=verbose_name
