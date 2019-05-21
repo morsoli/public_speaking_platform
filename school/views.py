@@ -31,7 +31,7 @@ class SchoolListView(View):
         except PageNotAnInteger:
             page = 1
         # Provide Paginator with the request object for complete querystring generation
-        p = Paginator(schools, 4,request=request)
+        p = Paginator(schools, 2,request=request)
         school_list = p.page(page)
         school_num = schools.count()
         context={
@@ -45,16 +45,6 @@ class SchoolListView(View):
         }
         return render(request,'org-list.html',context=context)
 
-
-class TearchListView(View):
-    def get(self,request):
-        choice ='teacher'
-        context={
-            'choice':choice
-        }
-        return render(request,'teachers-list.html',context=context)
-
-
 class SchoolHomeView(View):
     def get(self,request,school_id):
         current_page='home'
@@ -62,7 +52,6 @@ class SchoolHomeView(View):
         is_collected=False
         if request.user.is_authenticated:
             if Collect.objects.filter(user=request.user, collect_id=query_school.id, collect_type=2):
-                print(Collect.objects.filter(user=request.user, collect_id=query_school.id, collect_type=2))
                 is_collected = True
 
         # 外键反查询
@@ -138,9 +127,7 @@ class CollectView(View):
         if not request.user.is_authenticated:
             #判断用户登录状态
             return HttpResponse("{'status':'fail','msg':'用户未登录'}",content_type='application/json')
-        
         exist_record=Collect.objects.filter(user=request.user,collect_id=collect_id,collect_type=collect_type)
-        print(exist_record)
         if exist_record:
             exist_record.delete()
             if collect_type==1:
@@ -164,7 +151,6 @@ class CollectView(View):
             return HttpResponse('{"status":"success", "msg":"收藏"}', content_type='application/json')
         else:
             user_fav = Collect()
-            print(collect_id,collect_type)
             if collect_id > 0 and collect_type > 0:
                 user_fav.user = request.user
                 user_fav.collect_id = collect_id
@@ -184,4 +170,44 @@ class CollectView(View):
                     teacher.save()
                 return HttpResponse('{"status":"success", "msg":"已收藏"}', content_type='application/json')
             else:
-                return HttpResponse("{'status':'fail','msg':'收藏失败'}",content_type='application/json')                
+                return HttpResponse("{'status':'fail','msg':'收藏失败'}",content_type='application/json')   
+
+class TearchListView(View):
+    def get(self,request):
+        sort=request.GET.get("sort","")
+        if sort=="hot":
+            teachers=Teacher.objects.all().order_by("-collection")
+        else:
+            teachers=Teacher.objects.all()
+        try:
+            page = request.GET.get('page', 1)
+        except PageNotAnInteger:
+            page = 1
+        p=Paginator(teachers,2,request=request)
+        teacher_list=p.page(page)
+        choice ='teacher'
+        counts=teachers.count()
+        context={
+            "choice":choice,
+            "counts":counts,
+            "sort":sort,
+            "teacher_list":teacher_list
+        }
+        return render(request,"teachers-list.html",context=context)
+
+class TeacherView(View):
+    def get(self,request,teacher_id):
+        teacher_id=int(teacher_id)
+        teacher=Teacher.objects.get(id=teacher_id)
+        speeches = Speech.objects.filter(teacher=teacher)
+        has_teacher_faved = False
+        has_org_faved = False
+        if request.user.is_authenticated:
+            if Collect.objects.filter(user=request.user, collect_type=3, collect_id=teacher_id):
+                has_teacher_faved = True
+        context={
+            "teacher":teacher,
+            "speeches":speeches,
+            "has_teacher_faved":has_teacher_faved
+        }     
+        return render(request,"teacher-detail.html",context=context)

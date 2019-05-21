@@ -15,11 +15,14 @@ class Speech(models.Model):
     add_time = models.DateTimeField(default=datetime.now,verbose_name="上传时间")
     school = models.ForeignKey(School,on_delete=models.CASCADE,verbose_name="所属学校",null=True,blank=True)
     teacher= models.ForeignKey(Teacher,on_delete=models.CASCADE,verbose_name="所属老师",null=True)
+    def get_school(self):
+        return self.school.name
     def __str__(self):
         return self.name
     class Meta:
         verbose_name="演讲信息"
         verbose_name_plural=verbose_name
+        
 class Source(models.Model):
     speech = models.ForeignKey(Speech,verbose_name="所属演讲",on_delete=models.CASCADE)
     name = models.CharField(max_length=80,verbose_name="资源名称")

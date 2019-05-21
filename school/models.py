@@ -31,6 +31,8 @@ class Teacher(models.Model):
     add_time=models.DateTimeField(default=datetime.now)
     def __str__(self):
         return self.name
+    def get_school(self):
+        return self.school.name
     class Meta:
         verbose_name="老师"
         verbose_name_plural=verbose_name

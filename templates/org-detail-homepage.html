@@ -14,9 +14,9 @@
 		<div class="brief group_list">
             {% for speech in all_speech %}
                 <div class="module1_5 box">
-                    <a href="course-detail.html"><img width="214" src="{{ MEDIA_URL }}{{ speech.image }}"/></a>
+                    <a href="{% url 'speech:speech_detail' speech.id %}"><img width="214" src="{{ MEDIA_URL }}{{ speech.image }}"/></a>
                     <div class="des">
-                        <a href="course-detail.html"><h2>{{ speech.name }}</h2></a>
+                        <a href="{% url 'speech:speech_detail' speech.id %}"><h2>{{ speech.name }}</h2></a>
                         <span class="fl">时长：<i class="key">{{ speech.time }}</i></span>
                         <span class="fr">参加人数：{{ speech.view }}</span>
                     </div>
