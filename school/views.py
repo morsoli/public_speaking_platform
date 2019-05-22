@@ -4,6 +4,7 @@ from django.views.generic import View
 from pure_pagination import PageNotAnInteger,Paginator,EmptyPage
 
 from django.http import HttpResponse
+from django.db.models import Q
 
 from .models import School,Teacher
 from speech.models import Speech
@@ -14,6 +15,10 @@ class SchoolListView(View):
         schools = School.objects.all()
         citys = School.objects.values("city").distinct()
         city_name = request.GET.get('city','')
+        search_word=request.GET.get("keywords","")
+        if search_word:
+            schools=School.objects.filter(Q(name__icontains=search_word)|Q(description__icontains=search_word))
+            print(schools)
         hot_schools = schools.order_by("-click")[:3]
         if city_name:
             schools=schools.filter(city=city_name)
@@ -175,10 +180,13 @@ class CollectView(View):
 class TearchListView(View):
     def get(self,request):
         sort=request.GET.get("sort","")
+        search_word=request.GET.get("keywords","")
+        teachers=Teacher.objects.all()
+        if search_word:
+            teachers=Teacher.objects.filter(Q(name__icontains=search_word)|Q(description__icontains=search_word))
+            print(teachers)
         if sort=="hot":
             teachers=Teacher.objects.all().order_by("-collection")
-        else:
-            teachers=Teacher.objects.all()
         try:
             page = request.GET.get('page', 1)
         except PageNotAnInteger:

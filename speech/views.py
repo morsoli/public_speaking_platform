@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.views.generic import View
 from pure_pagination import PageNotAnInteger,Paginator,EmptyPage
+from django.db.models import Q
 # Create your views here.
 
 from django.http import HttpResponse
@@ -11,9 +12,11 @@ from operation.models import Collect,SpeechComment
 class SpeechListView(View):
     def get(self,request):
         speech_list=Speech.objects.all().order_by("-add_time")
-
         hot_speechs=speech_list.order_by("-click")[:2]
-
+        search_word=request.GET.get("keywords","")
+        if search_word:
+            speech_list=Speech.objects.filter(Q(name__icontains=search_word)|Q(description__icontains=search_word)|Q(detail__icontains=search_word))
+            print(speech_list)
         sort = request.GET.get('sort','')
         if sort:
             # 按参与人数
