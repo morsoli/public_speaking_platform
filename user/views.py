@@ -5,10 +5,13 @@ from django.contrib.auth.backends import ModelBackend
 from django.db.models import Q
 from django.views.generic.base import View
 from utils.email_send import send_email
+from utils.mixin_utils import LoginRequiredMixin
 # Create your views here.
 
+from django.http import HttpResponse
+
 from .models import UserProfile,EmailVerify
-from .forms import LoginForm,RegisterForm,ForgetForm,ModifyForm
+from .forms import LoginForm,RegisterForm,ForgetForm,ModifyForm,UploadImageForm
 
 #自定义后台认证（添加邮箱认证）
 class CustomBackend(ModelBackend):
@@ -129,3 +132,17 @@ class ModifyView(View):
         else:
             email=request.POST.get("email","")
             return render(request,"password_reset.html",{"email":email,"modify_form":modify_form})
+
+class UserInfoView(LoginRequiredMixin,View):
+    def get(self,request):
+        context={}
+        return render(request,"usercenter-info.html",context=context)
+# 头像上传功能
+class UploadImageView(LoginRequiredMixin,View):
+    def post(self,request):
+        image_form=UploadImageForm(request.POST,request.FILES,instance=request.user)
+        if image_form.is_valid():
+            image_form.save()
+            return HttpResponse("{'status':'success'}",content_type='application/json')
+        else:
+            return HttpResponse("{'status':'fail'}",content_type='application/json')

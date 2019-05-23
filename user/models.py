@@ -9,7 +9,7 @@ class  UserProfile(AbstractUser):
     email =models.EmailField(max_length=25,default="")
     address = models.CharField(max_length=125,default="")
     phonenum = models.CharField(max_length=11,blank=True,null=True)
-    avatar = models.ImageField(max_length=100, upload_to="image/%Y/%m",default="image/default.png") 
+    avatar = models.ImageField(max_length=100, upload_to="image/%Y/%m",default="default.png") 
     class Meta:
         verbose_name="用户信息"
         verbose_name_plural=verbose_name
@@ -33,6 +33,4 @@ class Banner(models.Model):
     class Meta:
         verbose_name="轮播图"
         verbose_name_plural=verbose_name
-
-
     

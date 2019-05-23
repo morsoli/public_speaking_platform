@@ -8,6 +8,7 @@ from django.http import HttpResponse
 
 from .models import Speech,Source
 from operation.models import Collect,SpeechComment
+from utils.mixin_utils import LoginRequiredMixin
 
 class SpeechListView(View):
     def get(self,request):
@@ -68,7 +69,7 @@ class SpeechDetailView(View):
         }
         return render(request,'course-detail.html',context=context)
 
-class AddCommentView(View):
+class AddCommentView(LoginRequiredMixin,View):
     def post(self,request):
         if not request.user.is_authenticated:
             return HttpResponse("{'status':'fail','msg':'用户未登录'}",content_type='application/json')
