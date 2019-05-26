@@ -36,7 +36,7 @@ function sendCodeChangeEmail($btn){
     });
 
 }
-//个人资料邮箱修改
+//个人信息邮箱修改
 function changeEmailSubmit($btn){
 var verify = verifyDialogSubmit(
         [
@@ -76,7 +76,7 @@ var verify = verifyDialogSubmit(
 }
 
 $(function(){
-    //个人资料修改密码
+    //个人信息修改密码
     $('#jsUserResetPwd').on('click', function(){
         Dml.fun.showDialog('#jsResetDialog', '#jsResetPwdTips');
     });
@@ -86,7 +86,7 @@ $(function(){
             cache: false,
             type: "POST",
             dataType:'json',
-            url:"/user/update/pwd/",
+            url:"{% url 'user:pwd_update' %}",
             data:$('#jsResetPwdForm').serialize(),
             async: true,
             success: function(data) {
@@ -108,7 +108,7 @@ $(function(){
         });
     });
 
-    //个人资料头像
+    //个人信息头像
     $('.js-img-up').uploadPreview({ Img: ".js-img-show", Width: 94, Height: 94 ,Callback:function(){
         $('#jsAvatarForm').submit();
     }});
@@ -144,7 +144,7 @@ $(function(){
             {id: '#nick_name', tips: Dml.Msg.epNickName, require: true}
         ]
     );
-    //保存个人资料
+    //保存个人信息
     $('#jsEditUserBtn').on('click', function(){
         var _self = $(this),
             $jsEditUserForm = $('#jsEditUserForm')
@@ -168,8 +168,8 @@ $(function(){
                 _self.attr('disabled',true);
             },
             success: function(data) {
-                if(data.nick_name){
-                    _showValidateError($('#nick_name'), data.nick_name);
+                if(data.nickname){
+                    _showValidateError($('#nick_name'), data.nickname);
                 }else if(data.birday){
                    _showValidateError($('#birth_day'), data.birday);
                 }else if(data.address){

@@ -72,7 +72,7 @@ class SpeechDetailView(View):
 class AddCommentView(LoginRequiredMixin,View):
     def post(self,request):
         if not request.user.is_authenticated:
-            return HttpResponse("{'status':'fail','msg':'用户未登录'}",content_type='application/json')
+            return HttpResponse('{"status":"fail","msg":"用户未登录"}',content_type="application/json")
         speech_id=request.POST.get('speech_id',0)
         speech_id=int(speech_id)
         comment=request.POST.get('comments','')
@@ -84,9 +84,9 @@ class AddCommentView(LoginRequiredMixin,View):
             add_comment.content=comment
             add_comment.speech=comment_speech
             add_comment.save()
-            return HttpResponse("{'status':'success','msg':'评论成功'}",content_type='application/json')
+            return HttpResponse('{"status":"success","msg":"评论成功"}',content_type="application/json")
         else:
-            return HttpResponse("{'status':'fail','msg':'评论失败'}",content_type='application/json')
+            return HttpResponse('{"status":"fail","msg":"评论失败"}',content_type='application/json')
 
 class DisplayView(View):
     def get(self,request,speech_id):

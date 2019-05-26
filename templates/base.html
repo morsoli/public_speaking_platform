@@ -30,20 +30,20 @@
 
 						<div class="personal">
                             <dl class="user fr">
-                                <dd>{{ user.username }}<img class="down fr" src="/static/images/top_down.png"/></dd>
+                                <dd>{{ user.nickname }}<img class="down fr" src="/static/images/top_down.png"/></dd>
                                 <dt><img width="20" height="20" src="/static/media/image/2016/12/default_big_14.png"/></dt>
                             </dl>
                             <div class="userdetail">
                             	<dl>
 	                                <dt><img width="80" height="80" src="/static/media/image/2016/12/default_big_14.png"/></dt>
 	                                <dd>
-	                                    <h2>{{ user.password }}</h2>
-	                                    <p>{{ user.username }}</p>
+	                                    <h2>{{ user.email }}</h2>
+	                                    <p>{{ user.nickname }}</p>
 	                                </dd>
                                 </dl>
                                 <div class="btn">
 	                                <a class="personcenter fl" href="{% url 'user:info' %}">进入个人中心</a>
-	                                <a class="fr" href="/logout/">退出</a>
+	                                <a class="fr" href="{% url 'user:logout' %}">退出</a>
                                 </div>
                             </div>
                         </div>
@@ -140,25 +140,6 @@
 <script src="/static/js/unslider.js" type="text/javascript"></script>
 <script src="/static/js/plugins/jquery.scrollLoading.js"  type="text/javascript"></script>
 <script>
-    $(function(){
-        $('#jsStayBtn').on('click', function(){
-            $.ajax({
-                cache: false,
-                type: "POST",
-                url:"/org/add_ask/",
-                data:$('#jsStayForm').serialize(),
-                async: true,
-                success: function(data) {
-                    if(data.status == 'success'){
-                        $('#jsStayForm')[0].reset();
-                        alert("提交成功")
-                    }else if(data.status == 'fail'){
-                        $('#jsCompanyTips').html(data.msg)
-                    }
-                },
-            });
-        });
-    })
     function search_click(){
     var type = $('#jsSelectOption').attr('data-value'),
         keywords = $('#search_keywords').val(),

@@ -2,17 +2,22 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.backends import ModelBackend
+from django.contrib.auth import logout
 from django.db.models import Q
 from django.views.generic.base import View
 from utils.email_send import send_email
 from utils.mixin_utils import LoginRequiredMixin
 # Create your views here.
 
-from django.http import HttpResponse
+from django.http import HttpResponse,HttpResponseRedirect
+from django.urls import reverse
 
 from .models import UserProfile,EmailVerify
-from .forms import LoginForm,RegisterForm,ForgetForm,ModifyForm,UploadImageForm
-
+from .forms import LoginForm,RegisterForm,ForgetForm,ModifyForm,UploadImageForm,UserInfoForm
+from operation.models import Collect
+from speech.models import Speech
+from school.models import School,Teacher
+import json
 #自定义后台认证（添加邮箱认证）
 class CustomBackend(ModelBackend):
     def authenticate(self, request, username=None, password=None, **kwargs):
@@ -115,7 +120,7 @@ class ResetPasswordView(View):
         return render(request,"login.html")
 
 
-#更改功能实现
+#更改密码功能实现
 class ModifyView(View):
     def post(self,request):
         modify_form=ModifyForm(request.POST)
@@ -135,14 +140,114 @@ class ModifyView(View):
 
 class UserInfoView(LoginRequiredMixin,View):
     def get(self,request):
-        context={}
-        return render(request,"usercenter-info.html",context=context)
+        return render(request,"usercenter-info.html")
+    def post(self,request):
+        user_info_form=UserInfoForm(request.POST,instance=request.user)
+        if user_info_form.is_valid():
+            user_info_form.save()
+            return HttpResponse('{"status":"success"}', content_type='application/json')
+        else:
+            return HttpResponse(json.dumps(user_info_form.errors), content_type='application/json')
+
 # 头像上传功能
 class UploadImageView(LoginRequiredMixin,View):
     def post(self,request):
         image_form=UploadImageForm(request.POST,request.FILES,instance=request.user)
         if image_form.is_valid():
             image_form.save()
-            return HttpResponse("{'status':'success'}",content_type='application/json')
+            return HttpResponse('{"status":"success"}',content_type="application/json")
         else:
-            return HttpResponse("{'status':'fail'}",content_type='application/json')
+            return HttpResponse('{"status":"fail"}',content_type="application/json")
+
+# 退出登录实现
+class LogoutView(View):
+      def get(self,request):
+          logout(request)
+          return HttpResponseRedirect(reverse('index'))
+
+# 修改密码功能
+class UpdatePasswordView(View):
+    def post(self,request):
+        modify_form=ModifyForm(request.POST)
+        if modify_form.is_valid():
+            password1=request.POST.get("password1","")
+            password2=request.POST.get("password2","")
+            if password1!=password2:
+                return HttpResponse('{"status":"fail","msg":"密码不一致"}',content_type="application/json")
+            user=request.user           
+            user.password=make_password(password2)
+            user.save()
+            return HttpResponse('{"status":"success","msg":"修改成功"}',content_type="application/json")
+        else:
+            return HttpResponse(json.dumps(modify_form.errors),content_type="application/json")
+
+# 发送修改邮箱验证码
+class SendEmailCodeView(LoginRequiredMixin,View):
+    def get(self,request):
+        email=request.GET.get("email","")
+        if UserProfile.objects.filter(email=email):
+            return HttpResponse('{"email":"邮箱已存在"}',content_type="application/json")
+        send_email(email,type="updateemail")
+        return HttpResponse('{"status":"success"}',content_type="application/json")
+
+# 更新邮箱
+class UpdateEmailView(LoginRequiredMixin, View):
+    def post(self, request):
+        email = request.POST.get("email", "")
+        code = request.POST.get("verifycode", "")
+        existed_records = EmailVerify.objects.filter(email=email, verifycode=code, send_type='updateemail')
+        if existed_records:
+            user = request.user
+            user.email = email
+            user.save()
+            return HttpResponse('{"status":"success"}', content_type='application/json')
+        else:
+            return HttpResponse('{"email":"验证码无效"}', content_type='application/json')
+
+class CollectSpeechView(LoginRequiredMixin,View):
+    def get(self,request):
+        speeches=[]
+        fav_speeches=Collect.objects.filter(user=request.user,collect_type=1)  
+        choice="colect"
+        if fav_speeches:     
+            for fav_speech in fav_speeches:
+                speeches.append(Speech.objects.get(id=fav_speech.collect_id))
+            context={
+            "speeches":speeches,
+            "choice:":choice
+        }
+        else:
+            context={"choice:":choice}
+        return render(request,"usercenter-fav-course.html",context=context)
+
+class CollectSchoolView(LoginRequiredMixin,View):
+    def get(self,request):
+        schools=[]
+        fav_schools=Collect.objects.filter(user=request.user,collect_type=2)  
+        choice="colect"
+        if fav_schools:     
+            for fav_school in fav_schools:
+                schools.append(School.objects.get(id=fav_school.collect_id))
+            context={
+            "schools":schools,
+            "choice:":choice
+        }
+        else:
+            context={ "choice:":choice}
+        return render(request,"usercenter-fav-org.html",context=context)
+
+class CollectTeacherView(LoginRequiredMixin,View):
+    def get(self,request):
+        teachers=[]
+        fav_teachers=Collect.objects.filter(user=request.user,collect_type=3)
+        choice="collect"
+        if fav_teachers:
+            for fav_teacher in fav_teachers:
+                teachers.append(Teacher.objects.get(id=fav_teacher.collect_id))
+            context={
+                "teachers":teachers,
+                "choice":choice
+            }
+        else:
+            context={"choice":choice}
+        return render(request,"usercenter-fav-teacher.html",context=context)
