@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.shortcuts import render_to_response
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.backends import ModelBackend
@@ -9,7 +10,7 @@ from utils.email_send import send_email
 from utils.mixin_utils import LoginRequiredMixin
 # Create your views here.
 
-from django.http import HttpResponse,HttpResponseRedirect
+from django.http import HttpResponse,HttpResponseRedirect,Http404
 from django.urls import reverse
 
 from .models import UserProfile,EmailVerify
@@ -17,6 +18,8 @@ from .forms import LoginForm,RegisterForm,ForgetForm,ModifyForm,UploadImageForm,
 from operation.models import Collect
 from speech.models import Speech
 from school.models import School,Teacher
+from operation.models import Message
+from pure_pagination import Paginator
 import json
 #自定义后台认证（添加邮箱认证）
 class CustomBackend(ModelBackend):
@@ -251,3 +254,27 @@ class CollectTeacherView(LoginRequiredMixin,View):
         else:
             context={"choice":choice}
         return render(request,"usercenter-fav-teacher.html",context=context)
+
+class MessageView(LoginRequiredMixin,View):
+    def get(self,request):
+        messages=Message.objects.filter(user=request.user)
+        try:
+            page = request.GET.get('page', 1)
+        except PageNotAnInteger:
+            page = 1
+        p = Paginator(messages, 1,request=request)
+        messages = p.page(page)
+        print(messages.object_list)
+        context={
+        "messages":messages
+        }
+        return render(request, "usercenter-message.html", context=context)
+
+def page_not_found(request,exception):
+    response=render_to_response("404.html",{})
+    response.status_code=404
+    return response
+def page_error(request):
+    response=render_to_response("500.html",{})
+    response.status_code=500
+    return response

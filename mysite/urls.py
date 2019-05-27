@@ -18,7 +18,7 @@ from django.urls import path,include,re_path
 from django.views.static import serve
 from django.views.generic import TemplateView
 import xadmin
-from .settings import MEDIA_ROOT
+from mysite.settings import MEDIA_ROOT,STATIC_ROOT
 
 from user.views import LoginView,RegisterView,ForgetView
 from user.views import ActivateView,ResetPasswordView,ModifyView
@@ -36,5 +36,9 @@ urlpatterns = [
     path('forget/',ForgetView.as_view(),name="forgetpwd"),
     path('reset/<str:reset_code>/',ResetPasswordView.as_view(),name="reset_pwd"),
     path('modify/',ModifyView.as_view(),name="modify_pwd"),
-    re_path('media/(?P<path>.*)',serve,{"document_root":MEDIA_ROOT})
+    re_path('media/(?P<path>.*)',serve,{"document_root":MEDIA_ROOT}),
+    re_path('static/(?P<path>.*)',serve,{"document_root":STATIC_ROOT})
 ]
+
+handler404="user.views.page_not_found"
+handler500="user.views.page_error"

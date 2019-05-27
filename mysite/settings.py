@@ -23,9 +23,9 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = 't(jzx@ujz#uw&j9^&0u0*7lnyy130_viv_i&vk87+2e1drem7$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 AUTHENTICATION_BACKENDS=(
     "user.views.CustomBackend",
 )
@@ -132,9 +132,8 @@ USE_TZ = False #国际时间
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS=(
-    os.path.join(BASE_DIR,"static"),
-)
+STATIC_ROOT=os.path.join(BASE_DIR,"static")
+
 # 发送邮件配置 
 EMAIL_HOST="smtp.163.com"
 EMAIL_PORT=25
